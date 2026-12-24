@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,"><title>IRONFRAME — Construction Company | We Build What Lasts</title>
+<meta name="description" content="Homes, towers, roads and renovations built on time, on budget, and built to last. Get an instant construction cost estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+:root{--ink:#151515;--concrete:#E9E6DF;--paper:#F4F2EC;--orange:#FF5A00;--yellow:#FFC400;--line:#151515;--mut:#5c5952}
+body{font-family:Barlow,sans-serif;background:var(--concrete);color:var(--ink);overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;min-height:44px}
+.mono{font-family:"JetBrains Mono",monospace}.cond{font-family:"Barlow Condensed",sans-serif}
+.wrap{max-width:1280px;margin:auto;padding:0 22px}
+/* hazard */
+.hazard{height:14px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 18px,#151515 18px 36px)}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(233,230,223,.92);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:800;font-size:28px;letter-spacing:.5px}
+.logo i{width:38px;height:38px;background:var(--orange);display:grid;place-items:center;font-style:normal;color:#fff;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.logo small{display:block;font-family:"JetBrains Mono";font-size:9px;letter-spacing:3px;font-weight:700}
+nav.links{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+nav.links a{padding:10px 2px;border-bottom:3px solid transparent}nav.links a:hover{border-color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:2px solid var(--ink);padding:13px 24px;font-family:"Barlow Condensed";font-weight:700;font-size:19px;letter-spacing:1px;text-transform:uppercase;transition:.2s}
+.btn:hover{background:var(--orange);border-color:var(--orange);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.orange{background:var(--orange);border-color:var(--orange)}.btn.orange:hover{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--yellow);color:var(--ink)}
+.burger{display:none;margin-left:auto;background:none;border:2px solid var(--ink);width:46px;height:46px;font-size:22px}
+/* hero */
+.hero{position:relative;background:
+ linear-gradient(rgba(21,21,21,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,21,21,.07) 1px,transparent 1px);
+ background-size:44px 44px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0;min-height:640px}
+.hero-copy{padding:64px 30px 56px 0;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-flex;gap:10px;align-items:center;font-family:"JetBrains Mono";font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.tag::before{content:"";width:34px;height:4px;background:var(--orange)}
+h1{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(68px,9.5vw,138px);line-height:.88;text-transform:uppercase;margin:18px 0}
+h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+h1 .org{color:var(--orange)}
+.hero-copy p{font-size:19px;line-height:1.55;color:#3d3a34;max-width:520px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-img{position:relative;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.hero-img img{width:100%;height:100%;object-fit:cover;min-height:640px}
+.hero-img::after{content:"SITE 047 — DHA VILLA · 92% COMPLETE";position:absolute;left:16%;bottom:22px;background:var(--yellow);padding:8px 14px;font-family:"JetBrains Mono";font-size:11px;font-weight:700;letter-spacing:1px}
+.badge-rot{position:absolute;top:110px;right:44%;width:112px;height:112px;z-index:3}
+.badge-rot svg{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);background:var(--paper)}
+.stat{padding:24px 22px;border-right:2px solid var(--ink)}.stat:last-child{border:0}
+.stat b{font-family:"Barlow Condensed";font-size:48px;line-height:1}.stat b em{color:var(--orange);font-style:normal}
+.stat>span{display:block;font-family:"JetBrains Mono";font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);margin-top:6px}
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;padding:14px 0}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 26s linear infinite;font-family:"Barlow Condensed";font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.ticker-track span{padding:0 18px}.ticker-track i{color:var(--orange);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:88px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+h2{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(46px,6vw,76px);line-height:.92;text-transform:uppercase}
+h2 .org{color:var(--orange)}
+.sec-head p{max-width:420px;color:var(--mut);font-size:17px;line-height:1.55}
+/* services rows */
+.svc{border-top:2px solid var(--ink)}
+.svc-row{display:grid;grid-template-columns:80px minmax(0,1fr) auto 56px;align-items:center;gap:18px;padding:26px 10px;border-bottom:2px solid var(--ink);cursor:pointer;transition:.25s;background:transparent;width:100%;text-align:left;border-left:0;border-right:0;border-top:0}
+.svc-row:hover,.svc-row.open{background:var(--ink);color:#fff}
+.svc-row .no{font-family:"JetBrains Mono";font-weight:700;color:var(--orange)}
+.svc-row h3{font-family:"Barlow Condensed";font-size:clamp(30px,4vw,46px);text-transform:uppercase;line-height:1}
+.svc-row .from{font-family:"JetBrains Mono";font-size:13px;text-align:right}
+.svc-row .plus{width:44px;height:44px;border:2px solid currentColor;display:grid;place-items:center;font-size:26px;transition:.3s}
+.svc-row.open .plus{transform:rotate(45deg);background:var(--orange);border-color:var(--orange);color:#fff}
+.svc-body{max-height:0;overflow:hidden;transition:max-height .45s ease;background:var(--ink);color:#ddd}
+.svc-body-in{display:grid;grid-template-columns:1fr 320px;gap:30px;padding:6px 10px 34px 98px}
+.svc-body p{line-height:1.65;max-width:620px}
+.svc-body ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.svc-body li{border:1px solid #555;padding:7px 13px;font-size:14px;font-weight:600}
+.svc-body img{width:100%;height:190px;object-fit:cover}
+/* projects */
+.dark{background:var(--ink);color:#fff}
+.dark .sec-head p{color:#aaa}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{background:transparent;color:#fff;border:2px solid #444;padding:11px 22px;font-family:"Barlow Condensed";font-weight:700;font-size:18px;letter-spacing:1px;text-transform:uppercase}
+.filters button.active{background:var(--orange);border-color:var(--orange)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj{position:relative;overflow:hidden;background:#222}
+.proj:nth-child(2){transform:translateY(36px)}.proj:nth-child(5){transform:translateY(36px)}
+.proj img{width:100%;height:340px;object-fit:cover;transition:.6s;filter:saturate(.9)}
+.proj:hover img{transform:scale(1.07)}
+.proj-info{position:absolute;inset:auto 0 0 0;padding:52px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.proj-info small{font-family:"JetBrains Mono";color:var(--yellow);font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.proj-info h3{font-family:"Barlow Condensed";font-size:32px;text-transform:uppercase;line-height:1.05;margin:4px 0}
+.proj-info p{color:#ccc;font-size:14px}
+.proj .pct{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--ink);font-family:"JetBrains Mono";font-weight:700;font-size:12px;padding:6px 10px}
+.proj.hide{display:none}
+/* estimator */
+.est-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;border:2px solid var(--ink);background:var(--paper);box-shadow:10px 10px 0 var(--ink)}
+.est-form{padding:38px;min-width:0}.est-out{min-width:0}
+.field{margin-bottom:30px}
+.field label{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.field label output{color:var(--orange);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--orange);height:36px;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.seg button{min-width:0;overflow-wrap:break-word}
+.seg button{border:2px solid var(--ink);background:#fff;padding:14px 8px;font-family:"Barlow Condensed";font-weight:700;font-size:19px;text-transform:uppercase;line-height:1.1}
+.seg button small{display:block;font-family:"JetBrains Mono";font-size:10px;color:var(--mut);margin-top:4px}
+.seg button.active{background:var(--yellow)}
+.est-out{background:var(--ink);color:#fff;padding:38px;display:flex;flex-direction:column}
+.est-out small{font-family:"JetBrains Mono";letter-spacing:2px;color:var(--yellow);font-size:11px;text-transform:uppercase}
+.est-total{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(52px,6vw,76px);line-height:1;margin:10px 0 4px}
+.est-out .per{color:#aaa;margin-bottom:26px}
+.bar-row{margin-bottom:16px}.bar-row div{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.bar{height:10px;background:#333}.bar i{display:block;height:100%;background:var(--orange);transition:width .5s}
+.bar-row:nth-child(odd) .bar i{background:var(--yellow)}
+.est-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.est-meta div{border:1px solid #444;padding:14px}.est-meta b{font-family:"Barlow Condensed";font-size:30px;display:block}
+.est-meta span{font-size:12px;color:#aaa;text-transform:uppercase;letter-spacing:1px}
+/* process + why */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.step{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-bottom:2px dashed #b9b4a8;position:relative}
+.step .dot{width:56px;height:56px;border:2px solid var(--ink);background:var(--yellow);display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:800;font-size:24px}
+.step h3{font-family:"Barlow Condensed";font-size:30px;text-transform:uppercase}
+.step p{color:var(--mut);line-height:1.6;margin-top:4px}
+.why-img{position:relative}.why-img img{width:100%;height:520px;object-fit:cover}
+.why-card{position:absolute;left:-18px;bottom:28px;background:var(--orange);color:#fff;padding:22px 26px;max-width:300px}
+.why-card b{font-family:"Barlow Condensed";font-size:36px;line-height:1;display:block}
+.checks{list-style:none;margin-top:28px;display:grid;gap:14px;font-size:17px;font-weight:600}
+.checks li{display:flex;gap:12px;align-items:center}
+.checks li::before{content:"✓";width:30px;height:30px;flex:none;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:800}
+/* testimonial */
+.testi{background:var(--yellow);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);text-align:center}
+.testi blockquote{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(30px,4.4vw,52px);line-height:1.12;text-transform:uppercase;max-width:900px;margin:18px auto}
+.testi .who{font-family:"JetBrains Mono";font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:28px}
+.dots button{width:44px;height:14px;border:2px solid var(--ink);background:transparent;padding:0;min-height:14px}
+.dots button.active{background:var(--ink)}
+/* faq + quote */
+.faq-item{border:2px solid var(--ink);margin-bottom:12px;background:var(--paper)}
+.faq-item button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;background:none;border:0;padding:20px 22px;font-family:"Barlow Condensed";font-weight:700;font-size:24px;text-align:left;text-transform:uppercase}
+.faq-a{max-height:0;overflow:hidden;transition:.35s}.faq-a p{padding:0 22px 22px;color:var(--mut);line-height:1.65}
+form.quote{background:var(--ink);color:#fff;padding:38px}
+form.quote h3{font-family:"Barlow Condensed";font-size:42px;text-transform:uppercase;line-height:1}
+form.quote p{color:#aaa;margin:10px 0 24px;line-height:1.55}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{width:100%;padding:15px 16px;border:2px solid #444;background:#1e1e1e;color:#fff;font:inherit;margin-bottom:14px;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.slip{display:none;background:#fff;color:var(--ink);padding:20px;margin-top:18px;font-family:"JetBrains Mono";font-size:13px;line-height:1.8;white-space:pre-wrap}
+footer{background:#0d0d0d;color:#999;padding:56px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap}
+footer .logo{color:#fff}footer a{display:block;padding:6px 0}footer a:hover{color:var(--yellow)}
+footer h4{color:#fff;font-family:"Barlow Condensed";font-size:22px;text-transform:uppercase;margin-bottom:12px}
+.reveal{transform:translateY(14px);transition:.7s}.reveal.in{transform:none}
+@media(max-width:900px){
+ nav.links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);flex-direction:column;padding:18px 22px;border-bottom:2px solid var(--ink);gap:4px}
+ nav.links.open{display:flex}.burger{display:block}.nav .btn{display:none}
+ .hero-grid{grid-template-columns:1fr;min-height:0}.hero-copy{padding:44px 0 36px}
+ .hero-img{clip-path:none}.hero-img img{min-height:340px;height:380px}.hero-img::after{left:16px}
+ .badge-rot{display:none}.stats{grid-template-columns:1fr 1fr}.stat{border-bottom:2px solid var(--ink)}
+ .proj-grid{grid-template-columns:1fr}.proj:nth-child(n){transform:none}
+ .est-grid,.two{grid-template-columns:1fr}.svc-body-in{grid-template-columns:1fr;padding-left:10px}
+ .svc-row{grid-template-columns:40px minmax(0,1fr) 44px;gap:12px;padding:22px 4px}.svc-row h3{overflow-wrap:break-word}.svc-row .from{display:none}
+ section{padding:60px 0}.frow{grid-template-columns:1fr}.why-card{left:14px}.est-form,.est-out,form.quote{padding:24px 18px}.est-grid{box-shadow:6px 6px 0 var(--ink)}.seg{gap:7px}.seg button{font-size:16px;padding:12px 4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header><div class="wrap nav">
+ <a class="logo" href="#"><i></i><span>IRONFRAME<small>CONSTRUCTION CO.</small></span></a>
+ <nav class="links" id="links"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#estimator">Cost Estimator</a><a href="#process">Process</a><a href="#faq">FAQ</a></nav>
+ <a class="btn orange" href="#quote" style="margin-left:8px">Get a Quote ↗</a>
+ <button class="burger" id="burger" aria-label="Menu">☰</button>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+ <div class="hero-copy">
+  <span class="tag">Licensed · Insured · Since 2009</span>
+  <h1>We build<br><span class="out">what</span><br><span class="org">lasts.</span></h1>
+  <p>Homes, towers, roads and full renovations — engineered properly, priced honestly, and handed over on the date we promised. No shortcuts. No surprise bills.</p>
+  <div class="cta"><a class="btn orange" href="#estimator">Estimate my project</a><a class="btn ghost" href="#projects">See our work ↓</a></div>
+ </div>
+ <div class="hero-img"><img src="assets/img1.jpg" alt="Modern luxury villa under construction at sunset with scaffolding"></div>
+</div>
+<div class="badge-rot" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><circle cx="50" cy="50" r="49" fill="#FFC400"/><text font-size="10.5" font-weight="700" letter-spacing="2"><textPath href="#c">BUILT TO LAST • IRONFRAME • BUILT TO LAST •</textPath></text><text x="50" y="58" text-anchor="middle" font-size="22">▲</text></svg></div>
+<div class="wrap" style="padding:0"><div class="stats">
+ <div class="stat"><b><span data-count="340">340</span><em>+</em></b><span>Projects delivered</span></div>
+ <div class="stat"><b><span data-count="16">16</span><em>yrs</em></b><span>On site experience</span></div>
+ <div class="stat"><b><span data-count="98">98</span><em>%</em></b><span>Handed over on time</span></div>
+ <div class="stat"><b><span data-count="1200">1,200</span><em>+</em></b><span>Skilled workers &amp; engineers</span></div>
+</div></div></div>
+<div class="hazard"></div>
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<section id="services"><div class="wrap">
+ <div class="sec-head reveal"><div><span class="tag">01 — What we do</span><h2>Every trade.<br>One <span class="org">contract.</span></h2></div>
+ <p>Tap a service to see what's included and starting rates. One team from excavation to final paint — you deal with one engineer, not ten contractors.</p></div>
+ <div class="svc" id="svcList"></div>
+</div></section>
+
+<section class="dark" id="projects"><div class="wrap">
+ <div class="sec-head reveal"><div><span class="tag" style="color:var(--yellow)">02 — Recent work</span><h2>Proof, not<br><span class="org">promises.</span></h2></div>
+ <p>Real sites, real handovers. Filter by project type to see the kind of work you are planning.</p></div>
+ <div class="filters" id="filters">
+  <button class="active" data-f="all">All projects</button><button data-f="res">Residential</button>
+  <button data-f="com">Commercial</button><button data-f="inf">Infrastructure</button>
+ </div>
+ <div class="proj-grid" id="projGrid"></div>
+</div></section>
+
+<section id="estimator"><div class="wrap">
+ <div class="sec-head reveal"><div><span class="tag">03 — Instant estimate</span><h2>What will<br>it <span class="org">cost?</span></h2></div>
+ <p>Move the sliders for a ballpark in seconds. Final quotation is free after a site visit — and it stays fixed in writing.</p></div>
+ <div class="est-grid reveal">
+  <div class="est-form">
+   <div class="field"><label>Plot size <output id="oArea">10 Marla</output></label>
+    <input type="range" id="inArea" min="3" max="80" value="10" step="1"></div>
+   <div class="field"><label>Floors <output id="oFloors">2 floors</output></label>
+    <input type="range" id="inFloors" min="1" max="6" value="2" step="1"></div>
+   <div class="field"><label>Build package</label>
+    <div class="seg" id="segPkg">
+     <button data-rate="4200">Grey<small>Structure only</small></button>
+     <button data-rate="7500" class="active">Standard<small>Move-in ready</small></button>
+     <button data-rate="11500">Premium<small>Luxury finish</small></button>
+    </div></div>
+   <div class="field" style="margin:0"><label>City</label>
+    <div class="seg" id="segCity">
+     <button data-m="1" class="active">Lahore<small>Base rate</small></button>
+     <button data-m="1.08">Karachi<small>+8%</small></button>
+     <button data-m="1.05">Islamabad<small>+5%</small></button>
+    </div></div>
+  </div>
+  <div class="est-out">
+   <small>Estimated total · <span id="estSqft"></span></small>
+   <div class="est-total" id="estTotal">—</div>
+   <div class="per" id="estPer"></div>
+   <div id="bars"></div>
+   <div class="est-meta">
+    <div><b id="estTime">—</b><span>Build time</span></div>
+    <div><b id="estCrew">—</b><span>Crew on site</span></div>
+   </div>
+   <a class="btn orange" href="#quote" style="justify-content:center">Lock this estimate →</a>
+   <p style="color:#888;font-size:13px;margin-top:14px;line-height:1.5">Ballpark only. Soil, design and material choices move the final number — your written quote won't.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="process" style="padding-top:20px"><div class="wrap two">
+ <div class="reveal"><span class="tag">04 — How it works</span><h2 style="margin:14px 0 10px">Ground to<br><span class="org">keys in hand.</span></h2>
+  <div id="steps"></div></div>
+ <div class="reveal">
+  <div class="why-img"><img src="assets/img2.jpg" alt="Site engineer in hard hat reviewing blueprints">
+   <div class="why-card"><b>10-year</b> structural warranty on every build we hand over.</div></div>
+  <ul class="checks">
+   <li>Fixed-price contract — no mid-build surprises</li>
+   <li>Weekly photo &amp; progress report on WhatsApp</li>
+   <li>Branded steel &amp; cement, lab-tested concrete</li>
+   <li>Stage payments only after inspected milestones</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="testi"><div class="wrap">
+ <span class="tag" style="justify-content:center;display:flex">Clients say</span>
+ <blockquote id="quoteText"></blockquote><div class="who" id="quoteWho"></div>
+ <div class="dots" id="dots"></div>
+</div></section>
+
+<section id="faq"><div class="wrap two">
+ <div class="reveal"><span class="tag">05 — Questions</span><h2 style="margin:14px 0 34px">Before you<br><span class="org">break ground.</span></h2><div id="faqList"></div></div>
+ <form class="quote reveal" id="quote">
+  <h3>Get your free quote</h3><p>Tell us about the plot. An engineer (not a salesperson) calls you back within one working day.</p>
+  <div class="frow"><input required id="qName" placeholder="Your name *"><input required id="qPhone" type="tel" placeholder="Phone / WhatsApp *"></div>
+  <div class="frow">
+   <select id="qType"><option>New home</option><option>Commercial building</option><option>Renovation</option><option>Road / infrastructure</option><option>Interior fit-out</option></select>
+   <select id="qCity"><option>Lahore</option><option>Karachi</option><option>Islamabad</option><option>Other city</option></select>
+  </div>
+  <textarea id="qMsg" rows="3" placeholder="Plot size, location, anything else…"></textarea>
+  <button class="btn orange" type="submit" style="width:100%;justify-content:center">Request callback →</button>
+  <div class="slip" id="slip"></div>
+  <button class="btn ghost" type="button" id="copySlip" style="display:none;width:100%;justify-content:center;margin-top:12px;color:#fff;border-color:#fff">Copy request details</button>
+ </form>
+</div></section>
+
+<div class="hazard"></div>
+<footer><div class="wrap">
+ <div class="foot">
+  <div style="max-width:320px"><a class="logo" href="#"><i></i><span>IRONFRAME<small>CONSTRUCTION CO.</small></span></a>
+   <p style="margin-top:16px;line-height:1.6">Homes, towers and infrastructure built to outlast us all. Head office &amp; yard visits by appointment.</p></div>
+  <div><h4>Services</h4><a href="#services">Residential builds</a><a href="#services">Commercial</a><a href="#services">Renovation</a><a href="#services">Infrastructure</a></div>
+  <div><h4>Company</h4><a href="#projects">Projects</a><a href="#process">Our process</a><a href="#estimator">Cost estimator</a><a href="#faq">FAQ</a></div>
+  <div><h4>Contact</h4><a href="tel:+923000000000">+92 300 000 0000</a><a href="mailto:build@ironframe.example">build@ironframe.example</a><a href="#quote">Mon–Sat · 9am–7pm</a></div>
+ </div>
+ <p style="margin-top:44px;border-top:1px solid #333;padding-top:20px;font-size:13px">© 2026 Ironframe Construction Co. · Rates shown are indicative starting points.</p>
+</div></footer>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+$('#burger').onclick=function(){$('#links').classList.toggle('open')};
+$$('#links a').forEach(function(a){a.onclick=function(){$('#links').classList.remove('open')}});
+/* ticker */
+var words=['Residential','Commercial','Renovation','Infrastructure','Interior Fit-Out','Steel Structure','Roads & Bridges'];
+var chunk=words.map(function(w){return '<span>'+w+'</span><i>▲</i>'}).join('');
+$('#ticker').innerHTML=chunk+chunk;
+/* services */
+var services=[
+ ['Residential Builds','from Rs 7,500 / sq ft','Complete homes from excavation to keys — structure, plumbing, wiring, woodwork and paint under one fixed-price contract.',['Grey structure','Turnkey homes','Villas & farmhouses','Boundary & landscaping'],'assets/img1.jpg'],
+ ['Commercial Buildings','from Rs 8,900 / sq ft','Plazas, offices and retail shells engineered for load, fire safety and fast tenant fit-out.',['RCC frame','Glass facade','Basements','Parking decks'],'assets/img3.jpg'],
+ ['Renovation & Retrofit','from Rs 2,400 / sq ft','Old house, new life. Structural strengthening, layout changes and modern finishes without demolishing your memories.',['Structural repair','Kitchen & bath','Elevation upgrade','Waterproofing'],'assets/img4.jpg'],
+ ['Infrastructure','quoted per project','Roads, bridges, drainage and industrial floors built to spec and tested before handover.',['Roads','Bridges','Sewerage','Industrial flooring'],'assets/img5.jpg'],
+ ['Steel & Precast','from Rs 3,100 / sq ft','Warehouses and halls erected in weeks with prefabricated panels and bolted steel frames.',['Warehouses','Precast panels','Mezzanines','Roofing'],'assets/img6.jpg'],
+ ['Interior Fit-Out','from Rs 1,850 / sq ft','Offices, shops and homes finished to a designer standard — ceilings, lighting, joinery and stone.',['False ceilings','Custom joinery','Lighting design','Flooring'],'assets/img2.jpg']
+];
+$('#svcList').innerHTML=services.map(function(s,i){
+ return '<div><button class="svc-row'+(i===0?' open':'')+'" data-i="'+i+'"><span class="no">/0'+(i+1)+'</span><h3>'+s[0]+'</h3><span class="from">'+s[1]+'</span><span class="plus">+</span></button>'+
+ '<div class="svc-body"><div class="svc-body-in"><div><p>'+s[2]+'</p><ul>'+s[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p class="mono" style="margin-top:16px;color:#FFC400">'+s[1]+'</p></div><img src="'+s[4]+'" alt="'+s[0]+'"></div></div></div>';
+}).join('');
+function setSvc(){$$('.svc-row').forEach(function(r){var b=r.parentNode.querySelector('.svc-body');b.style.maxHeight=r.classList.contains('open')?b.scrollHeight+'px':'0'})}
+$$('.svc-row').forEach(function(r){r.onclick=function(){var was=r.classList.contains('open');$$('.svc-row').forEach(function(x){x.classList.remove('open')});if(!was)r.classList.add('open');setSvc()}});
+setSvc();addEventListener('resize',setSvc);
+/* projects */
+var projects=[
+ ['res','DHA Phase 6 Villa','Lahore · 1 Kanal · 14 months','92% complete','assets/img1.jpg'],
+ ['com','Meridian Glass Tower','Gulberg · 9 floors · RCC + facade','78% complete','assets/img3.jpg'],
+ ['inf','Ring Road Interchange','Elevated viaduct · 2.4 km','64% complete','assets/img7.jpg'],
+ ['res','Courtyard Family Home','Interior fit-out · open-plan living','100% handed over','assets/img4.jpg'],
+ ['com','Precast Logistics Hub','180,000 sq ft · erected in 11 weeks','100% handed over','assets/img6.jpg'],
+ ['inf','Northern Bypass Link','Highway widening · drone-surveyed','52% complete','assets/img8.jpg']
+];
+$('#projGrid').innerHTML=projects.map(function(p){
+ return '<article class="proj" data-cat="'+p[0]+'"><img src="'+p[4]+'" alt="'+p[1]+'"><span class="pct">'+p[3]+'</span><div class="proj-info"><small>'+({res:'Residential',com:'Commercial',inf:'Infrastructure'})[p[0]]+'</small><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></article>';
+}).join('');
+$$('#filters button').forEach(function(b){b.onclick=function(){
+ $$('#filters button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');
+ $$('.proj').forEach(function(p){p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.cat!==b.dataset.f)});
+}});
+/* estimator */
+var rate=7500,mult=1;
+function fmt(n){if(n>=1e7)return 'Rs '+(n/1e7).toFixed(2).replace(/\.?0+$/,'')+' Crore';if(n>=1e5)return 'Rs '+(n/1e5).toFixed(1)+' Lakh';return 'Rs '+Math.round(n).toLocaleString()}
+function estimate(){
+ var marla=+$('#inArea').value,floors=+$('#inFloors').value;
+ $('#oArea').textContent=marla+' Marla';$('#oFloors').textContent=floors+(floors>1?' floors':' floor');
+ var sqft=Math.round(marla*272.25*floors*0.92),total=sqft*rate*mult;
+ $('#estSqft').textContent=sqft.toLocaleString()+' sq ft covered';
+ $('#estTotal').textContent=fmt(total);
+ $('#estPer').textContent='≈ Rs '+Math.round(rate*mult).toLocaleString()+' per sq ft · '+marla+' Marla × '+floors+' floor'+(floors>1?'s':'');
+ var parts=[['Structure & concrete',42],['Finishes & woodwork',28],['MEP — wiring & plumbing',18],['Labour & site costs',12]];
+ $('#bars').innerHTML=parts.map(function(p){return '<div class="bar-row"><div><span>'+p[0]+'</span><span>'+fmt(total*p[1]/100)+'</span></div><div class="bar"><i style="width:'+p[1]+'%"></i></div></div>'}).join('');
+ $('#estTime').textContent=Math.max(5,Math.round(4+floors*2.2+marla/14))+' months';
+ $('#estCrew').textContent=Math.round(14+floors*7+marla/2)+' people';
+}
+function seg(id,fn){$$(id+' button').forEach(function(b){b.onclick=function(){$$(id+' button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');fn(b);estimate()}})}
+seg('#segPkg',function(b){rate=+b.dataset.rate});seg('#segCity',function(b){mult=+b.dataset.m});
+$('#inArea').oninput=estimate;$('#inFloors').oninput=estimate;estimate();
+/* steps */
+var steps=[['Site visit & soil test','We measure, test the ground and listen — free, before any number is quoted.'],
+['Design & fixed quote','Drawings, material list and one fixed price in writing. Stage payments mapped to milestones.'],
+['Structure','Excavation, foundation and RCC frame with lab-tested concrete cubes on every pour.'],
+['Finishes & MEP','Brickwork, plaster, wiring, plumbing, woodwork and paint — inspected at every stage.'],
+['Handover & warranty','Snag-free keys, completion documents and a 10-year structural warranty.']];
+$('#steps').innerHTML=steps.map(function(s,i){return '<div class="step"><div class="dot">0'+(i+1)+'</div><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div></div>'}).join('');
+/* testimonials */
+var quotes=[['"They handed over our 10-marla house eleven days early. The weekly photo reports meant I never had to visit the site in anger."','Ahmed R. — DHA, Lahore'],
+['"One contract, one engineer, zero surprise bills. Our plaza shell was ready for tenants a month ahead of schedule."','Fatima S. — Commercial client, Gulberg'],
+['"The estimate on this page was within 4% of the final bill. That honesty is why the whole street is building with them now."','Bilal K. — Bahria Town']];
+var qi=0,timer;
+function showQ(i){qi=i;$('#quoteText').textContent=quotes[i][0];$('#quoteWho').textContent=quotes[i][1];
+ $('#dots').innerHTML=quotes.map(function(_,j){return '<button aria-label="Testimonial '+(j+1)+'" class="'+(j===i?'active':'')+'" data-j="'+j+'"></button>'}).join('');
+ $$('#dots button').forEach(function(b){b.onclick=function(){showQ(+b.dataset.j);restart()}})}
+function restart(){clearInterval(timer);timer=setInterval(function(){showQ((qi+1)%quotes.length)},5200)}
+showQ(0);restart();
+/* faq */
+var faqs=[['How are payments structured?','Stage payments tied to inspected milestones — foundation, each slab, brickwork, finishes. You never pay ahead of work actually done on site.'],
+['Do you provide drawings & approvals?','Yes. Architectural and structural drawings plus authority submission (LDA / cantonment / society) are handled in-house.'],
+['What materials do you use?','Branded Grade-60 steel, OPC cement from named mills, and concrete cube testing on every major pour — reports shared with you.'],
+['Can you build on my plot in another city?','We currently build in Lahore, Karachi and Islamabad. For large projects elsewhere, ask — our infrastructure team travels.']];
+$('#faqList').innerHTML=faqs.map(function(f){return '<div class="faq-item"><button>'+f[0]+'<span>+</span></button><div class="faq-a"><p>'+f[1]+'</p></div></div>'}).join('');
+$$('.faq-item button').forEach(function(b){b.onclick=function(){var a=b.nextElementSibling,open=a.style.maxHeight&&a.style.maxHeight!=='0px';
+ $$('.faq-a').forEach(function(x){x.style.maxHeight='0'});$$('.faq-item button span').forEach(function(x){x.textContent='+'});
+ if(!open){a.style.maxHeight=a.scrollHeight+'px';b.querySelector('span').textContent='−'}}});
+/* quote form */
+$('#quote').onsubmit=function(e){e.preventDefault();
+ var txt='IRONFRAME — QUOTE REQUEST\n--------------------------\nName: '+$('#qName').value+'\nPhone: '+$('#qPhone').value+'\nProject: '+$('#qType').value+'\nCity: '+$('#qCity').value+'\nEstimate on site: '+$('#estTotal').textContent+' ('+$('#estSqft').textContent+')\nDetails: '+($('#qMsg').value||'—')+'\n--------------------------\nAn engineer will call within 1 working day.';
+ var s=$('#slip');s.textContent=txt;s.style.display='block';$('#copySlip').style.display='flex';s.scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('#copySlip').onclick=function(){var b=this;navigator.clipboard&&navigator.clipboard.writeText($('#slip').textContent).then(function(){b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy request details'},2000)})};
+/* counters + reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');
+ e.target.querySelectorAll('[data-count]').forEach(function(el){var end=+el.dataset.count,t0=performance.now();
+  (function tick(t){var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(end*p).toLocaleString();if(p<1)requestAnimationFrame(tick)})(t0)});
+ io.unobserve(e.target)})},{threshold:.18});
+$$('.reveal,.stats').forEach(function(el){io.observe(el)});
+</script></body></html>
